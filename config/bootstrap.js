@@ -77,11 +77,11 @@ module.exports.bootstrap = async function () {
   await Destino.create({
     pais: faker.location.country(),
     cidade: faker.location.city(),
-  });
+  }).fetch();
   await Hotel.create({
     nome: faker.company.name(),
     estrelas: faker.number.int({min: 1, max: 5}),
-    destino: (await Destino.find())[0].id,
+    destinoId: (await Destino.find())[0].id,
   });
   await Origem.create({
     pais: faker.location.country(),
