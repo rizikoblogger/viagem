@@ -9,6 +9,7 @@
  * https://sailsjs.com/config/bootstrap
  */
 
+const {faker} = require('@faker-js/faker');
 module.exports.bootstrap = async function () {
 
   // Import dependencies
@@ -70,10 +71,27 @@ module.exports.bootstrap = async function () {
   /*
   Fake Data
    */
+
+  const Aerodromo = sails.models.aerodromo;
+  const Destino = sails.models.destino;
+  const Hotel = sails.models.hotel;
+  const Origem = sails.models.origem;
+  const Passeio = sails.models.passeio;
+  const Transfer = sails.models.transfer;
+  const Turista = sails.models.turista;
+  const Viagem = sails.models.viagem;
+
   const {faker} = require('@faker-js/faker');
   await Aerodromo.create({
     nome: faker.airline.airport().name,
   });
+  await Aerodromo.create({
+    nome: faker.airline.airport().name,
+  });
+  await Destino.create({
+    pais: faker.location.country(),
+    cidade: faker.location.city(),
+  }).fetch();
   await Destino.create({
     pais: faker.location.country(),
     cidade: faker.location.city(),
@@ -82,6 +100,10 @@ module.exports.bootstrap = async function () {
     nome: faker.company.name(),
     estrelas: faker.number.int({min: 1, max: 5}),
     destinoId: (await Destino.find())[0].id,
+  });
+  await Origem.create({
+    pais: faker.location.country(),
+    cidade: faker.location.city(),
   });
   await Origem.create({
     pais: faker.location.country(),

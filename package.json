@@ -14,7 +14,8 @@
     "sails-hook-apianalytics": "^2.0.6",
     "sails-hook-organics": "^3.0.0",
     "sails-hook-orm": "^4.0.3",
-    "sails-hook-sockets": "^3.0.0"
+    "sails-hook-sockets": "^3.0.0",
+    "start": "^5.1.0"
   },
   "devDependencies": {
     "@faker-js/faker": "^10.6.0",
